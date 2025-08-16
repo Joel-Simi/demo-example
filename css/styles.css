@@ -20,9 +20,13 @@
     --or-group-bg: rgba(255, 240, 180, 0.2);
     --or-question-selected-bg: rgba(255, 240, 180, 0.5);
     --danger-color: #dc3545;
+    --primary-color: #4364f7;
+    --primary-text-color: #ffffff;
 }
 
 body.dark-mode {
+    --primary-color: #4a67b2; 
+    --primary-text-color: #ffffff;
     --bg-color: #1a202c;
     --text-color: #e2e8f0;
     --card-bg: #2d3748;
@@ -62,6 +66,7 @@ body {
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
+    align-items: flex-start;
 }
 
 /* Sidebar Styles */
@@ -74,6 +79,14 @@ body {
     box-shadow: 0 8px 32px 0 var(--shadow-color);
     display: flex;
     flex-direction: column;
+    position: sticky;
+    top: 2rem; /* Matches the body's top padding */
+    
+    min-height: calc(100vh - 4rem); 
+}
+
+#question-areas-container {
+    flex-grow: 1;
 }
 
 .sidebar-header {
@@ -439,6 +452,25 @@ body.dark-mode input[readonly] {
     background-color: var(--button-main-start);
     color: #fff;
     width: 100%;
+}
+
+.back-btn{
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
 }
 
 /* Theme Toggle, Overlay, and Loader */
